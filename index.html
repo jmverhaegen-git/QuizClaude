@@ -1,181 +1,72 @@
 <!DOCTYPE html>
 <html lang="nl">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Wijnquiz — Deelnemer</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --wine-red: #800020; --wine-light: #fdfaf8; --wine-border: #e2d1d1;
-    --text-main: #2d1a1e; --text-muted: #6b5a5d; --white: #ffffff; --success: #2d6a4f;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { font-family: 'Inter', sans-serif; background: var(--wine-light); color: var(--text-main); line-height: 1.5; }
-  
-  /* Header */
-  header { background: var(--white); padding: 1rem; border-bottom: 1px solid var(--wine-border); position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; }
-  .header-score { background: var(--wine-red); color: white; padding: 0.4rem 0.8rem; border-radius: 50px; font-weight: 800; }
 
-  /* Cards */
-  .container { padding: 1rem; max-width: 500px; margin: 0 auto; }
-  .card { background: var(--white); border-radius: 12px; padding: 1.5rem; border: 1px solid var(--wine-border); margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-  
-  /* Typography & Forms */
-  h1 { color: var(--wine-red); text-align: center; margin-bottom: 1rem; font-weight: 800; }
-  .label { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; display: block; }
-  input, select { width: 100%; padding: 1rem; border: 2px solid var(--wine-border); border-radius: 8px; font-size: 1.1rem; margin-bottom: 1rem; font-family: inherit; }
-  
-  .btn { width: 100%; padding: 1.1rem; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 700; cursor: pointer; background: var(--wine-red); color: white; }
-  
-  /* Rating Slider */
-  .rating-box { display: flex; align-items: center; gap: 1rem; }
-  .rating-val { font-size: 2rem; font-weight: 800; color: var(--wine-red); min-width: 3rem; }
-  input[type=range] { flex: 1; accent-color: var(--wine-red); height: 10px; }
-
-  .badge { background: #e8f5e9; color: var(--success); padding: 0.8rem; border-radius: 8px; text-align: center; font-weight: 700; margin-top: 1rem; }
-  #waitingScreen { text-align: center; padding: 4rem 1rem; }
-</style>
-</head>
-<body>
-
-<header id="quizHeader" style="display:none">
-  <div style="font-weight:600" id="headerName">Speler</div>
-  <div class="header-score"><span id="totalScoreHeader">0</span> PTS</div>
-</header>
-
-<div id="splashScreen" class="container">
-  <div style="height: 10vh;"></div>
-  <h1>Wijnquiz</h1>
-  <div class="card">
-    <label class="label">Jouw Naam</label>
-    <input type="text" id="nameInput" placeholder="Bijv. Thomas">
-    <button class="btn" onclick="register()">Start de Quiz</button>
-  </div>
-</div>
-
-<div id="waitingScreen" style="display:none">
-  <h2 id="welcomeName">Welkom!</h2>
-  <p style="color:var(--text-muted); margin-top:1rem;">Wachten op de volgende ronde...</p>
-</div>
-
-<main id="quizScreen" class="container" style="display:none">
-  <div id="roundsContainer"></div>
-</main>
-
-<div id="finalScreen" class="container" style="display:none; text-align:center;">
-  <h1>Klaar! 🍷</h1>
-  <div class="card">
-    <p class="label">Totaalscore</p>
-    <div style="font-size: 4rem; font-weight: 900; color: var(--wine-red);" id="finalScoreBig">0</div>
-  </div>
-</div>
+<title>Druivenbeheer</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = 'https://mllirjvdzndtgglcjqyw.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1sbGlyanZkem5kdGdnbGNqcXl3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5NDIzMjAsImV4cCI6MjA5MDUxODMyMH0.R4sRkoCU0jh5_LOpqWdpvEoPr_RURWIcZGDxDBs2QAk';
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-let myId, myName, grapes=[], rounds=[], myScores={};
+<script src="config.js"></script>
+<script src="app.js"></script>
 
-async function register() {
-  const name = document.getElementById('nameInput').value.trim();
-  if(!name) return;
-  const {data} = await sb.from('participants').insert({name}).select().single();
-  myId = data.id; myName = data.name;
-  sessionStorage.setItem('wqId',myId);
-  startApp();
+<style>
+
+body {
+  font-family: Arial;
+  max-width: 600px;
+  margin: 40px auto;
 }
 
-function startApp() {
-  document.getElementById('splashScreen').style.display='none';
-  document.getElementById('waitingScreen').style.display='block';
-  document.getElementById('welcomeName').textContent = `Proost, ${myName}!`;
-  listenForUpdates();
+input {
+  width: 100%;
+  padding: 8px;
 }
 
-function listenForUpdates() {
-  sb.channel('quiz').on('postgres_changes',{event:'*',schema:'public',table:'quiz_status'},s=>handleStatus(s.new))
-    .on('postgres_changes',{event:'*',schema:'public',table:'rounds'},()=>loadRounds())
-    .on('postgres_changes',{event:'*',schema:'public',table:'scores',filter:`participant_id=eq.${myId}`},()=>loadMyScores())
-    .subscribe();
-  loadStatus(); loadGrapes(); loadRounds(); loadMyScores();
+button {
+  padding: 6px 10px;
+  margin-left: 5px;
 }
 
-async function loadStatus() {
-  const {data} = await sb.from('quiz_status').select('*').eq('id',1).single();
-  if(data) handleStatus(data);
+select {
+  width: 100%;
+  padding: 8px;
 }
 
-function handleStatus(s) {
-  if(s.show_final) {
-    document.getElementById('quizScreen').style.display='none';
-    document.getElementById('waitingScreen').style.display='none';
-    document.getElementById('quizHeader').style.display='none';
-    document.getElementById('finalScreen').style.display='block';
-    return;
-  }
-  if(s.active) {
-    document.getElementById('waitingScreen').style.display='none';
-    document.getElementById('quizScreen').style.display='block';
-    document.getElementById('quizHeader').style.display='flex';
-    document.getElementById('headerName').textContent = myName;
-  } else {
-    document.getElementById('quizScreen').style.display='none';
-    document.getElementById('quizHeader').style.display='none';
-    document.getElementById('waitingScreen').style.display='block';
-  }
+li {
+  margin: 5px 0;
 }
 
-async function loadGrapes() { const {data} = await sb.from('grapes').select('*').order('name'); grapes = data||[]; renderRounds(); }
-async function loadRounds() { const {data} = await sb.from('rounds').select('*').order('sort_order'); rounds = data||[]; renderRounds(); }
-async function loadMyScores() {
-  const {data} = await sb.from('scores').select('*').eq('participant_id',myId);
-  myScores = {}; (data||[]).forEach(s=>{myScores[s.round_id]=s;});
-  const total = Object.values(myScores).reduce((s,x)=>s+(x.grape_points||0)+(x.year_points||0),0);
-  document.getElementById('totalScoreHeader').textContent = total;
-  document.getElementById('finalScoreBig').textContent = total;
-  renderRounds();
-}
+</style>
 
-function renderRounds() {
-  const container = document.getElementById('roundsContainer');
-  const openRounds = rounds.filter(r=>r.open);
-  container.innerHTML = openRounds.length ? '' : '<div class="card" style="text-align:center">Even geduld...</div>';
-  
-  openRounds.forEach(round => {
-    const score = myScores[round.id];
-    const card = document.createElement('div');
-    card.className = 'card';
-    if(score) {
-      card.innerHTML = `<div class="label">Proef ${rounds.indexOf(round)+1}</div><p>Gok: ${score.guessed_grape} (${score.guessed_year})</p><div class="badge">Ingezonden: +${(score.grape_points||0)+(score.year_points||0)} ptn</div>`;
-    } else {
-      card.innerHTML = `
-        <div class="label">Proef ${rounds.indexOf(round)+1}</div>
-        <label class="label">Welke Druif?</label>
-        <select id="g-${round.id}"><option value="">Kies...</option>${grapes.map(g=>`<option value="${g.name}">${g.name}</option>`).join('')}</select>
-        <label class="label">Jaartal</label>
-        <input type="number" id="y-${round.id}" placeholder="Bijv. 2021" inputmode="numeric">
-        <label class="label">Jouw Score (1-10)</label>
-        <div class="rating-box"><input type="range" id="r-${round.id}" min="0" max="10" value="5" oninput="document.getElementById('rv-${round.id}').textContent=this.value"><span class="rating-val" id="rv-${round.id}">5</span></div>
-        <button class="btn" style="margin-top:1rem" onclick="submitAnswer('${round.id}',${round.year},'${round.grape.replace(/'/g,"\\'")}')">Insturen</button>
-      `;
-    }
-    container.appendChild(card);
-  });
-}
+</head>
 
-async function submitAnswer(rid, cYear, cGrape) {
-  const g = document.getElementById('g-'+rid).value;
-  const y = parseInt(document.getElementById('y-'+rid).value);
-  const r = parseInt(document.getElementById('r-'+rid).value);
-  if(!g || !y) return;
-  const gOk = g.toLowerCase() === cGrape.toLowerCase();
-  const yOk = gOk && Math.abs(y - cYear) <= 1;
-  await sb.from('scores').upsert({participant_id:myId, round_id:rid, guessed_grape:g, guessed_year:y, rating:r, grape_points:gOk?5:0, year_points:yOk?2:0});
-  loadMyScores();
-}
-</script>
+<body>
+
+<h2>Druivenbeheer 🍇</h2>
+
+<input
+  type="text"
+  id="grapeInput"
+  placeholder="Merlot, Chardonnay, Syrah"
+>
+
+<br><br>
+
+<button onclick="addGrapes()">
+Toevoegen
+</button>
+
+<h3>Selecteer druif</h3>
+
+<select id="grapeDropdown"></select>
+
+<h3>Beheer</h3>
+
+<ul id="grapeList"></ul>
+
 </body>
+
 </html>
